@@ -11,7 +11,7 @@ Supported requests:
  - labeled sample: include key "label": e.g. {..packet.., "label": "DoS"}
 
 Drop this file into your project root and run it separately from Flask app. It will
-load models from the `models/` directory by default.
+load models from the `model/` directory by default.
 """
 
 import socket
@@ -33,9 +33,9 @@ DEFAULT_PORT = 9999
 
 class ModelServer:
     def __init__(self, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT,
-                 model_path: str = 'models/CICIDS2017_5class_model.h5',
-                 scaler_path: str = 'models/scaler.pkl',
-                 encoder_path: str = 'models/label_encoder.pkl',
+                 model_path: str = 'model/CICIDS2017_5class_model.h5',
+                 scaler_path: str = 'model/scaler.pkl',
+                 encoder_path: str = 'model/label_encoder.pkl',
                  retrain_interval: int = 300, retrain_batch: int = 50):
         self.host = host
         self.port = port

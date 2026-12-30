@@ -7,14 +7,14 @@ Modular Cyber Sentinel IDS engine that integrates:
  - PortScanDetector for behavioral detection
  - Heuristic detectors for DoS / Brute Force / Service scans
 
-Drop this file into your project root and ensure `models/` contains:
+Drop this file into your project root and ensure `model/` contains:
  - CICIDS2017_5class_model.h5
  - scaler.pkl
  - label_encoder.pkl
 
 Usage:
     from cyber_sentinel_mod import CyberSentinelMod
-    ids = CyberSentinelMod(model_path='models/CICIDS2017_5class_model.h5')
+    ids = CyberSentinelMod(model_path='model/CICIDS2017_5class_model.h5')
     result = ids.analyze_packet(packet_dict)
 
 """
@@ -50,9 +50,9 @@ class CyberSentinelMod:
     """Central IDS engine that combines ML + Behavioral detection."""
 
     def __init__(self,
-                 model_path: str = "models/CICIDS2017_5class_model.h5",
-                 scaler_path: str = "models/scaler.pkl",
-                 encoder_path: str = "models/label_encoder.pkl",
+                 model_path: str = "model/CICIDS2017_5class_model.h5",
+                 scaler_path: str = "model/scaler.pkl",
+                 encoder_path: str = "model/label_encoder.pkl",
                  port_scan_window: int = 60):
         self.model_path = model_path
         self.scaler_path = scaler_path
@@ -530,7 +530,7 @@ class CyberSentinelMod:
             # Get actual model name from file path (e.g., "CICIDS2017_5class_model")
             model_name = 'CICIDS2017_5class_model'
             if self.model_path:
-                # Extract model name from path (e.g., "models/CICIDS2017_5class_model.h5" -> "CICIDS2017_5class_model")
+                # Extract model name from path (e.g., "model/CICIDS2017_5class_model.h5" -> "CICIDS2017_5class_model")
                 import os
                 base_name = os.path.basename(self.model_path)
                 if base_name.endswith('.h5'):
